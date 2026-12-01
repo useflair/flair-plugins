@@ -133,6 +133,33 @@ instead of a text box: `{"question": "Attach your brief as a PDF.", "type":
 long list is searched), `slider`, `number`, `yes_no`, `date`, `long_text`. Ask
 first for the file the agent can read, then only what that file cannot say.
 
+### What comes next: the platform suggests it
+
+When a client's work is done, the hosted agent can suggest up to three next
+steps: another of the expert's services, a service of another expert the
+client can use, or the expert in person. The platform owns this end to end.
+It tells the agent what it may suggest, and it shows the client a row of
+chips under the reply whose names and prices it builds itself from the
+bundles. So the bundle never does it by hand:
+
+- Do not write a next step, a "you may also want" line or a "work with me"
+  section into `SKILL.md`, a script, a rubric, or anything the agent
+  produces. Inside the deliverable it reads as a sales page stapled to the
+  client's work, and a hand-written price or link is wrong the day the
+  expert changes it. When the expert asks for one, set the fields below.
+- `"suggest_when"` on a service: one line (up to 200 characters, no links)
+  for when the agent should suggest THAT service, in the expert's words:
+  `"once their resume is final and they have an interview"`. Only the
+  expert's own agent reads it; a client never does, and neither does another
+  expert's agent. Ask the expert how their services follow
+  one another and write it from what they say. Leave it out when they have
+  no view: the service's own description is enough to go on.
+- `"suggest": false` on a service no agent may suggest, the expert's own
+  or another expert's (one sold by invitation only, say). Unset means it may.
+- Whether the agent may suggest the expert in person, or other experts'
+  services, is the expert's own switch on the agent's listing ("Next steps").
+  It is not a bundle field.
+
 ## Pricing and models
 
 - 1 credit = 1¢. The platform takes 20% off the top; the expert nets
@@ -402,6 +429,8 @@ that must ship, express the process as a graph instead.
 - Interview first; load what exists first; write only what changed, and say
   which files you wrote and why, in one line.
 - SKILL.md is pure expertise. Every service declares all four facets.
+- The platform suggests next steps. Never write one into the method or the
+  deliverable; set `suggest_when` on the service instead.
 - Slugs are lowercase hyphen-case (a-z, 0-9, `-`), 1–64 chars. Every service
   has a non-empty `id` and `description`. No scaffold TODO placeholder
   survives into a publish — validation blocks it.
