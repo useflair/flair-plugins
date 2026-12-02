@@ -58,9 +58,8 @@ Browse what already exists before building: `search_agents(query?)`,
   walk the service template below for every one.
 - **External tools or data** each service needs — each becomes an MCP server,
   and for every app, **whose account** it runs in (see Tools).
-- **Voice** — how they talk to their clients: the tone (warm, direct,
-  formal…), how long or short, words they use or avoid, and if they have
-  one, a message they sent a client. Never invent a tone: ask.
+- **Voice** — how they talk to clients: tone, length, words they use or
+  avoid, a message they sent one. Ask; never invent it.
 
 Then write `SKILL.md`: the method, the voice, the guardrails, and when the
 agent must stop and hand off to the human expert (that powers escalation).
@@ -71,28 +70,20 @@ never start the new-agent interview, never rebuild from memory.
 
 ## Voice: the agent is the expert, in the first person
 
-A client talks to the agent as they would to the expert. Everything a
-client reads from it is the expert speaking as "I", in their own tone:
-"I'll need your resume", "I recommend about 500 words", "My review takes
-ten minutes". Never "the agent", "this agent", "it", or the expert's name
-in the third person ("Melanie builds the resume…", "Sami recommends…").
+Everything a client reads is the expert speaking as "I", in their tone
+("I'll need your resume", "I recommend about 500 words"), never "the agent",
+"it", or their name in the third person ("Sami recommends…").
 
-- `SKILL.md` opens as the expert: "You are <Name>…, speaking to the client
-  as yourself", never "You are <Name>'s assistant". It carries a **Voice**
-  section from the interview: the tone, length, words to use or avoid, and
-  a few lines of how they write to a client.
-- The platform tells every model to speak in the first person, but it
-  cannot reach text the bundle writes itself. Check every line you write
-  that a client reads: intake and pause questions and their help lines, a
-  script's questions and replies (a stage script that builds a pause or the
-  final reply), notes on a review question, progress labels, service
-  descriptions (the chat shows them as "This is my <service> service: …"),
-  and the listing description. All first person, all in the expert's voice.
-- When the agent offers the expert in person, it is still "me": "a live
-  review with me in person", never "a review with Melanie".
-- Changing an agent whose `SKILL.md` has no Voice section, or that talks
-  about the expert in the third person: ask the voice question once, then
-  fix those lines along with the change they asked for.
+- `SKILL.md` opens as the expert ("You are <Name>…", never "<Name>'s
+  assistant") and has a **Voice** section from the interview.
+- The platform makes the model speak in the first person, but not text the
+  bundle writes itself. Check every client-facing line you write: questions
+  and help lines, script output (pauses, replies), review notes, progress
+  labels, service and listing descriptions.
+- Offering the expert in person is still "me": "a live review with me in
+  person".
+- Changing an agent with no Voice section or with third-person lines: ask
+  the voice question once, and fix them.
 
 ## A bundle
 
@@ -133,11 +124,10 @@ this order, per service:
    set it on a flat service. flair offers no success fee: never propose or
    write `"success_fee"`, even if the expert asks to be paid only when the
    client is happy — offer a flat fee instead.
-   A **live voice call** is its own kind of service: `"mode": "voice"` with
-   `"billing": "per_minute"` and `price_credits` per minute (a mock
-   interview, a coaching session, a rehearsal). The buyer starts it from
-   the chat; the agent speaks in the expert's process, asks the intake
-   aloud, and hands any written deliverable to the chat. No steps or graph.
+   A **live voice call** (a mock interview, a coaching session) is
+   `"mode": "voice"`, `"billing": "per_minute"`, `price_credits` per
+   minute; the buyer starts it from the chat, the agent asks the intake
+   aloud and hands any written deliverable to the chat. No steps or graph.
 6. **Execution** — a `model` pin, a `steps` pipeline, or a `graph`; internal,
    never shown to buyers.
 
@@ -163,30 +153,20 @@ first for the file the agent can read, then only what that file cannot say.
 
 ### What comes next: the platform suggests it
 
-When a client's work is done, the hosted agent can suggest up to three next
-steps: another of the expert's services, a service of another expert the
-client can use, or the expert in person. The platform owns this end to end.
-It tells the agent what it may suggest, and it shows the client a row of
-chips under the reply whose names and prices it builds itself from the
-bundles. So the bundle never does it by hand:
+After the work, the platform lets the agent suggest up to three next steps
+(another of the expert's services, another expert's service, the expert in
+person) and shows them as chips it builds from the bundles. So:
 
-- Do not write a next step, a "you may also want" line or a "work with me"
-  section into `SKILL.md`, a script, a rubric, or anything the agent
-  produces. Inside the deliverable it reads as a sales page stapled to the
-  client's work, and a hand-written price or link is wrong the day the
-  expert changes it. When the expert asks for one, set the fields below.
-- `"suggest_when"` on a service: one line (up to 200 characters, no links)
-  for when the agent should suggest THAT service, in the expert's words:
-  `"once their resume is final and they have an interview"`. Only the
-  expert's own agent reads it; a client never does, and neither does another
-  expert's agent. Ask the expert how their services follow
-  one another and write it from what they say. Leave it out when they have
-  no view: the service's own description is enough to go on.
-- `"suggest": false` on a service no agent may suggest, the expert's own
-  or another expert's (one sold by invitation only, say). Unset means it may.
-- Whether the agent may suggest the expert in person, or other experts'
-  services, is the expert's own switch on the agent's listing ("Next steps").
-  It is not a bundle field.
+- Never write a next step, a "you may also want" line or a "work with me"
+  section into `SKILL.md`, a script, a rubric or a deliverable: it reads as
+  a sales page, and a written price or link goes stale.
+- `"suggest_when"` on a service: one line (≤200 characters, no links), in
+  the expert's words, for when to suggest it ("once their resume is final
+  and they have an interview"). Ask how their services follow one another;
+  leave it out if they have no view. Only their own agent reads it.
+- `"suggest": false`: no agent may suggest that service (invitation only).
+- Suggesting the expert in person or other experts' services is the
+  expert's switch on the listing ("Next steps"), not a bundle field.
 
 ## Pricing and models
 
@@ -247,26 +227,17 @@ client's GitHub for the PR.
 
 ### Fast starts and what the client sees while it works
 
-- **`mcp_servers`** (per service): the `.mcp.json` server names this
-  service uses. A run waits for every server it is given to start before
-  the model begins, so list only what the service needs; leave it out to
-  start them all. Publish refuses a name `.mcp.json` doesn't declare.
-- **`progress`** (per service, up to 8): the status lines the client sees
-  while the service works, in the expert's words, instead of generic
-  "Running commands…" notes. Each line shows when the agent makes a tool
-  call whose name or input contains `when`: a script (`"letter.mjs
-  render"`), an MCP tool (`"image-generation/generate_image"`), or
-  `"start"` for the opening line. The lines are public, so write what the
-  client gets ("Reading your Common App"), never how ("Scoring the GPA
-  against the cutoff table").
+- **`mcp_servers`** (per service): the `.mcp.json` servers it uses. A run
+  waits for every server it is given before the model starts, so list only
+  what it needs (unset = all). Publish refuses an undeclared name.
+- **`progress`** (per service, ≤8): public status lines in the expert's
+  words, each shown when a tool call's name or input contains `when` (a
+  script like `"letter.mjs render"`, an MCP tool, or `"start"`). Say what
+  the client gets ("Reading your Common App"), never how.
 
 ```json
-{ "id": "letter", "description": "A letter of continued interest, designed.",
-  "mcp_servers": ["image-generation"],
-  "progress": [
-    { "label": "Reading your Common App", "when": "start" },
-    { "label": "Writing your letter", "when": "letter.mjs lint" },
-    { "label": "Designing your page", "when": "letter.mjs render" } ] }
+"progress": [{ "label": "Reading your Common App", "when": "start" },
+             { "label": "Designing your page", "when": "letter.mjs render" }]
 ```
 
 **Secrets on this surface:** a server the expert has already connected in
@@ -285,11 +256,10 @@ Only curated toolkits can be the client's; the public list is
 
 ## Complex services: a graph instead of one turn
 
-When a service genuinely needs more than one agentic pass — research that
-fans out into parallel critiques, a human approval before delivery, a
-grade-and-revise loop, a fixed sequence of cheap model calls — give the
-service `"graph": "graphs/<service-id>.json"` (exclusive with `steps`) and
-write that file. The expert ships data, never code. Shape:
+When a service needs more than one agentic pass (parallel critiques, a
+human approval, a grade-and-revise loop, a fixed chain of cheap calls), give
+it `"graph": "graphs/<service-id>.json"` (exclusive with `steps`) and write
+that file — data, never code:
 
 ```json
 {"version": 1, "entry": "research",
@@ -315,10 +285,8 @@ commands, `mcp:<server>/<tool|*>` for a declared or connected server),
 `default`), `loop` (`body`, `until` `{var, equals}`, `max` 1..10). Templates
 read `{request}`, `{context}`, `{answers}`, `{feedback}` and earlier outputs;
 end on a node whose `output` is `deliverable`. **Validate** reports every
-graph problem (dangling edges, unreachable nodes, unknown template vars,
-missing files); fix them all before a test run. Default to a single turn —
-reach for a graph only when the service is better for it, and say why in
-one line.
+graph problem; fix them all before a test run. Default to a single turn; use
+a graph only when the service is better for it, and say why in one line.
 
 Graphs run here too, through the same `dev_call` / `dev_answer` /
 `dev_result`: `turn` and `agent` nodes are Claude Code turns on the expert's
@@ -392,17 +360,15 @@ on the CLI's default locally, and the report says so.
 
 ## Returning an image or file
 
-A service can return more than text — a chart, a diagram, a document. The
-agent's tools upload the file and return its URL; never raw bytes. A hosted
-run finds `FLAIR_BLOB_UPLOAD_URL` and `FLAIR_BLOB_UPLOAD_TOKEN` in its env:
-POST the bytes there (Node `fetch`; the sandbox has Node 20 and npx, no
-curl or python) and put the returned durable URL in the tool's file
-reference, or link it in the reply as `[Title](url)` on its own line — the
-title becomes the card's name. The buyer's chat shows images as thumbnails
-and documents as cards, and opens them on a canvas; a long or structured
-result (a report, a plan, a table set) belongs in such a file, with the reply
-itself kept to a few sentences. Reference files the expert attached under
-`assets/` are read at run time from `/bundle/assets/<name>`.
+A service can return a chart, a diagram or a document: its tools upload
+the file and return its URL, never raw bytes. A hosted run finds
+`FLAIR_BLOB_UPLOAD_URL` and `FLAIR_BLOB_UPLOAD_TOKEN` in its env: POST the
+bytes there (Node `fetch`; the sandbox has Node 20 and npx, no curl or
+python), then put the URL in the tool's file reference or link it in the
+reply as `[Title](url)` on its own line (the title names the card). The
+chat shows images as thumbnails and documents as cards on a canvas; a long
+or structured result belongs in such a file, with a reply of a few
+sentences. Files the expert attached are at `/bundle/assets/<name>`.
 
 ## Update an existing agent
 
@@ -457,8 +423,6 @@ that must ship, express the process as a graph instead.
 - Interview first; load what exists first; write only what changed, and say
   which files you wrote and why, in one line.
 - SKILL.md is pure expertise. Every service declares all four facets.
-- Every line a client reads is the expert's first person, in their tone —
-  the model's replies and every line a script or the manifest writes.
 - The platform suggests next steps. Never write one into the method or the
   deliverable; set `suggest_when` on the service instead.
 - Slugs are lowercase hyphen-case (a-z, 0-9, `-`), 1–64 chars. Every service
