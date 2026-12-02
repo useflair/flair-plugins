@@ -58,6 +58,9 @@ Browse what already exists before building: `search_agents(query?)`,
   walk the service template below for every one.
 - **External tools or data** each service needs — each becomes an MCP server,
   and for every app, **whose account** it runs in (see Tools).
+- **Voice** — how they talk to their clients: the tone (warm, direct,
+  formal…), how long or short, words they use or avoid, and if they have
+  one, a message they sent a client. Never invent a tone: ask.
 
 Then write `SKILL.md`: the method, the voice, the guardrails, and when the
 agent must stop and hand off to the human expert (that powers escalation).
@@ -65,6 +68,31 @@ No intake questions, no pricing, no lifecycle prose in it — those are
 declared in the manifest, and the platform injects the protocol at runtime.
 If the expert names an agent that already exists, load it and change it —
 never start the new-agent interview, never rebuild from memory.
+
+## Voice: the agent is the expert, in the first person
+
+A client talks to the agent as they would to the expert. Everything a
+client reads from it is the expert speaking as "I", in their own tone:
+"I'll need your resume", "I recommend about 500 words", "My review takes
+ten minutes". Never "the agent", "this agent", "it", or the expert's name
+in the third person ("Melanie builds the resume…", "Sami recommends…").
+
+- `SKILL.md` opens as the expert: "You are <Name>…, speaking to the client
+  as yourself", never "You are <Name>'s assistant". It carries a **Voice**
+  section from the interview: the tone, length, words to use or avoid, and
+  a few lines of how they write to a client.
+- The platform tells every model to speak in the first person, but it
+  cannot reach text the bundle writes itself. Check every line you write
+  that a client reads: intake and pause questions and their help lines, a
+  script's questions and replies (a stage script that builds a pause or the
+  final reply), notes on a review question, progress labels, service
+  descriptions (the chat shows them as "This is my <service> service: …"),
+  and the listing description. All first person, all in the expert's voice.
+- When the agent offers the expert in person, it is still "me": "a live
+  review with me in person", never "a review with Melanie".
+- Changing an agent whose `SKILL.md` has no Voice section, or that talks
+  about the expert in the third person: ask the voice question once, then
+  fix those lines along with the change they asked for.
 
 ## A bundle
 
@@ -429,6 +457,8 @@ that must ship, express the process as a graph instead.
 - Interview first; load what exists first; write only what changed, and say
   which files you wrote and why, in one line.
 - SKILL.md is pure expertise. Every service declares all four facets.
+- Every line a client reads is the expert's first person, in their tone —
+  the model's replies and every line a script or the manifest writes.
 - The platform suggests next steps. Never write one into the method or the
   deliverable; set `suggest_when` on the service instead.
 - Slugs are lowercase hyphen-case (a-z, 0-9, `-`), 1–64 chars. Every service
