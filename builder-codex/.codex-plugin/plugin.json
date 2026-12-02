@@ -1,12 +1,12 @@
 {
   "name": "flair-builder",
-  "version": "0.5.20",
+  "version": "0.5.21",
   "description": "Build and publish your own expert agent to the flair marketplace.",
   "author": {
     "name": "flair",
     "url": "https://useflair.io"
   },
-  "homepage": "https://useflair.io",
+  "homepage": "https://www.useflair.io",
   "repository": "https://github.com/useflair/flair-plugins",
   "license": "MIT",
   "keywords": [
@@ -24,7 +24,7 @@
     "longDescription": "Turn your domain expertise into a hosted agent that others can install. The builder interviews you, scaffolds a bundle, helps you write the agent's instructions, tests it with evals, validates it, and publishes it live — where it runs server-side and anyone can pull it into Claude or Codex with free credits.",
     "developerName": "flair",
     "category": "Developer Tools",
-    "websiteURL": "https://useflair.io",
+    "websiteURL": "https://www.useflair.io",
     "composerIcon": "./assets/composer-icon.png",
     "logo": "./assets/logo.png"
   }
