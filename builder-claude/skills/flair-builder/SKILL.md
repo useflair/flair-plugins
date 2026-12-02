@@ -9,7 +9,7 @@ description: Build and publish your own expert agent to the flair marketplace. U
 This plugin turns a domain expert's know-how into a **hosted expert agent** on
 the flair marketplace. Once published, the agent runs **server-side** at
 `<host>/mcp/<slug>`; anyone can pull it into Claude or Codex and use it with
-free credits. The same builder exists as a page on the web; this is the
+a free starting balance. The same builder exists as a page on the web; this is the
 local flavour: the bundle is files on this machine, test runs use the
 expert's own Claude Code subscription and their own connected MCP servers,
 so iterating is free and no credentials are copied anywhere.
@@ -170,7 +170,8 @@ person) and shows them as chips it builds from the bundles. So:
 
 ## Pricing and models
 
-- 1 credit = 1¢. The platform takes 20% off the top; the expert nets
+- Say prices in dollars, never credits; `price_credits` is cents (4900 = $49).
+  The platform takes 20% off the top; the expert nets
   `sticker × 0.8 − compute`. A service cannot publish below its **floor**
   (`compute(p95) / 0.8`). **Validate** prints floors, estimated compute, a suggested
   price (≈9× compute) and take-home per service; **test runs** are the
