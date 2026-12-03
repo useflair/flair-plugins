@@ -161,6 +161,58 @@ def _b64url(b: bytes) -> str:
 
 # ── OAuth sign-in (RFC 8252 loopback + PKCE) ──────────────────────────
 
+
+# The page the browser lands on after sign-in: the lobby's sign-in card
+# (lobby/app/api/oauth/authorize/route.ts) — white card, flair lockup — so
+# the flow ends where it started. Kept in sync with the copy in useflair/marketplace/oauth.py.
+_CALLBACK_PAGE = """<!doctype html><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>{title} · flair</title>
+<style>
+  *,*::before,*::after{{box-sizing:border-box}}
+  body{{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:#fff;color:#11110f;
+       display:flex;flex-direction:column;min-height:100vh;align-items:center;justify-content:center;
+       margin:0;padding:2rem 1rem;-webkit-font-smoothing:antialiased;
+       background-image:radial-gradient(60rem 28rem at 50% -8rem,rgba(7,59,134,.06),transparent 70%)}}
+  .card{{background:#fff;border:1px solid rgba(17,17,15,.08);border-radius:20px;
+        box-shadow:0 1px 2px rgba(17,17,15,.04),0 24px 48px -20px rgba(17,17,15,.16);
+        padding:2.75rem 2.5rem 2.5rem;width:100%;max-width:25rem;text-align:center}}
+  .brand{{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 2rem}}
+  .brand svg{{width:34px;height:34px;display:block}}
+  .brand span{{font-size:1.75rem;font-weight:700;letter-spacing:-.065em;line-height:1}}
+  .badge{{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:0 auto 1.25rem;
+         background:{badge_bg}}}
+  .badge svg{{width:24px;height:24px}}
+  h1{{font-size:1.5rem;font-weight:600;letter-spacing:-.03em;line-height:1.2;margin:0 0 .6rem}}
+  p{{color:#5e5a52;margin:0;line-height:1.55;font-size:.95rem}}
+  .foot{{margin:1.5rem 0 0;font-size:.75rem;color:#a29d92}}
+</style>
+<div class=card>
+  <div class=brand aria-label=flair><svg viewBox="0 0 100 100" aria-hidden=true><path d="M10 67C26 67 29 30 47 30C65 30 68 67 86 67" fill=none stroke="#11110F" stroke-width=17 stroke-linecap=round /><circle cx=84 cy=26 r=10 fill="#DF7652" /></svg><span>flair</span></div>
+  <div class=badge aria-hidden=true>{badge}</div>
+  <h1>{title}</h1>
+  <p>{body}</p>
+</div>
+<p class=foot>You can close this tab.</p>
+"""
+
+_CHECK = ('<svg viewBox="0 0 24 24" fill=none stroke="#073b86" stroke-width=2.5 '
+          'stroke-linecap=round stroke-linejoin=round><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>')
+_CROSS = ('<svg viewBox="0 0 24 24" fill=none stroke="#b4442a" stroke-width=2.5 '
+          'stroke-linecap=round><path d="M7 7l10 10M17 7L7 17"/></svg>')
+
+
+def callback_page(query, back_to):
+    """The HTML for the loopback callback: signed in, or why it didn't finish."""
+    if query.get("error"):
+        return _CALLBACK_PAGE.format(
+            title="Sign-in didn&rsquo;t finish", badge=_CROSS, badge_bg="rgba(223,118,82,.14)",
+            body=f"Nothing was connected. Go back to your {back_to} and try again.")
+    return _CALLBACK_PAGE.format(
+        title="You&rsquo;re signed in", badge=_CHECK, badge_bg="rgba(7,59,134,.08)",
+        body=f"flair is connected. Head back to your {back_to} to carry on.")
+
+
 class _CallbackHandler(BaseHTTPRequestHandler):
     result: dict = {}
 
@@ -174,10 +226,9 @@ class _CallbackHandler(BaseHTTPRequestHandler):
             k: v[0] for k, v in urllib.parse.parse_qs(parsed.query).items()
         }
         self.send_response(200)
-        self.send_header("content-type", "text/html")
+        self.send_header("content-type", "text/html; charset=utf-8")
         self.end_headers()
-        self.wfile.write(b"<html><body><h3>Signed in to flair.</h3>"
-                         b"You can close this tab and return to your terminal.</body></html>")
+        self.wfile.write(callback_page(_CallbackHandler.result, "terminal").encode())
 
     def log_message(self, *_a):  # silence the default request logging
         return
