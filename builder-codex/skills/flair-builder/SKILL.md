@@ -109,6 +109,8 @@ this order, per service:
    default is strict (`"upfront": false`), so a client app cannot skip them.
    Any service can still pause mid-run for an essential fact the intake
    missed — that protocol is injected; nothing bills until the deliverable.
+   Set `question_rounds` (0–10) to how often it will: clients are told it
+   up front, and the agent says at each round what is left.
 3. **Duration** — `expected_duration` (`"90s"`, `"5m"`, `"1h"`; 5s–2h). It
    paces the client's polling until real run history takes over.
 4. **Rubric** — objective, criterion-per-line markdown in
@@ -137,6 +139,7 @@ this order, per service:
   "description": "Full conversion/UX/SEO audit of a production site.",
   "intake": { "questions": ["What is the site URL?", "Who is the ideal customer?"],
               "upfront": false },
+  "question_rounds": 1,
   "expected_duration": "8m",
   "rubric_file": "rubrics/review.md",
   "billing": "flat",
