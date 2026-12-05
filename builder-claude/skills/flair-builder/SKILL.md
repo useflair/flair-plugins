@@ -104,13 +104,25 @@ Validation and staging reject a service missing any of them. Interview in
 this order, per service:
 
 1. **Deliverable** — one sentence: what does the client get? (`description`)
-2. **Intake** — what must the agent know before starting? Up to 5 questions.
-   The platform pauses before any compute with exactly these questions; the
-   default is strict (`"upfront": false`), so a client app cannot skip them.
-   Any service can still pause mid-run for an essential fact the intake
-   missed — that protocol is injected; nothing bills until the deliverable.
-   Set `question_rounds` (0–10) to how often it will: clients are told it
-   up front, and the agent says at each round what is left.
+2. **Questions** — what must the agent know? `intake`: up to 6, asked
+   before any compute (strict by default, `"upfront": false`). Type them so
+   the client gets the right control: `{"question": "Attach your brief as
+   a PDF.", "type": "file"}`, `choice` / `multi` with `options` (a long
+   list is searched), `slider`, `number`, `yes_no`, `date`, `long_text`;
+   `"optional": true`; a `help` line. Ask first for the file the agent can
+   read, then only what it cannot say.
+   What it asks after those goes in **`parts`**: named steps the expert
+   edits on the service's page. Never bury them in prose or a script.
+   `"parts": [{"key": "goals", "name": "Your goals", "questions": [{"key":
+   "school", "question": "Which school?", "type": "choice", "options":
+   [...]}]}, {"key": "gaps", "name": "Your resume", "ask": "agent",
+   "guide": "what to find out", "max_questions": 4, "rounds": 2}]`
+   A step is the expert's own questions (≤5, each with a `key`) or
+   `"ask": "agent"`. A script or gate asks one with
+   `{"flair":"input_required","part":"<step key>"}`; add `"questions":
+   [{"key": ...}]` to ask only some, or to pass what the run alone knows (a
+   review's `"text"`). The platform puts the expert's wording on them.
+   Without `parts`, set `question_rounds` (0–10): how often it comes back.
 3. **Duration** — `expected_duration` (`"90s"`, `"5m"`, `"1h"`; 5s–2h). It
    paces the client's polling until real run history takes over.
 4. **Rubric** — objective, criterion-per-line markdown in
@@ -147,12 +159,6 @@ this order, per service:
   "model": "anthropic/claude-sonnet-4.5"
 }
 ```
-
-An intake question can also be typed, so the client gets the right control
-instead of a text box: `{"question": "Attach your brief as a PDF.", "type":
-"file"}`, `{"question": "Which city?", "type": "choice", "options": [...]}` (a
-long list is searched), `slider`, `number`, `yes_no`, `date`, `long_text`. Ask
-first for the file the agent can read, then only what that file cannot say.
 
 ### What comes next: the platform suggests it
 
@@ -221,13 +227,7 @@ connection mid-run.
   per service, curated toolkits only (apps the platform already serves);
   publish refuses any other.
 
-Both can be on for one toolkit: your Linear for the templates, the
-client's GitHub for the PR.
-
-```json
-{ "id": "deploy", "description": "Build and deploy to your accounts.",
-  "consumer_connections": ["github", "vercel"] }
-```
+Both can be on for one toolkit.
 
 ### Fast starts and what the client sees while it works
 
