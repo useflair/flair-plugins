@@ -61,8 +61,10 @@ Browse what already exists before building: `search_agents(query?)`,
 - **Voice** — how they talk to clients: tone, length, words they use or
   avoid, a message they sent one. Ask; never invent it.
 
-Then write `SKILL.md`: the method, the voice, the guardrails, and when the
-agent must stop and hand off to the human expert (that powers escalation).
+Then write `SKILL.md`: who the expert is, the voice, the guardrails, and
+when the agent must stop and hand off to them (that powers escalation) —
+what holds for every service. A one-step service's own method goes in
+`methods/<service-id>.md`, named by its `"method"`.
 No intake questions, no pricing, no lifecycle prose in it — those are
 declared in the manifest, and the platform injects the protocol at runtime.
 If the expert names an agent that already exists, load it and change it —
@@ -89,7 +91,8 @@ Everything a client reads is the expert speaking as "I", in their tone
 
 ```
 .codex-plugin/plugin.json   metadata + the priced services
-SKILL.md                    the agent's system prompt — pure expertise
+SKILL.md                    the agent's system prompt — who, voice, rules
+methods/<service-id>.md     a service's own method (its "method"), after it
 .mcp.json                   the MCP servers it uses (secrets as ${ENV_VAR})
 rubrics/<service-id>.md     each service's public definition of done
 evals/cases/<id>.json       the service's own tests (see Evals)
@@ -426,7 +429,8 @@ that must ship, express the process as a graph instead.
 
 - Interview first; load what exists first; write only what changed, and say
   which files you wrote and why, in one line.
-- SKILL.md is pure expertise. Every service declares all four facets.
+- SKILL.md and `methods/` are pure expertise. Every service declares all
+  four facets.
 - The platform suggests next steps. Never write one into the method or the
   deliverable; set `suggest_when` on the service instead.
 - Slugs are lowercase hyphen-case (a-z, 0-9, `-`), 1–64 chars. Every service
