@@ -1,0 +1,21 @@
+{
+  "name": "sami-greenberg",
+  "displayName": "Samantha Greenberg",
+  "version": "0.1.33",
+  "description": "Hi! I'm Sami, founder of Rose College Prep. Welcome to my agent!\n\nFor over 15 years I've guided high school students through the college admission process, helping them learn who they are, build their college list and write essays that reflect their best selves. My students have been admitted to a wide range of public and private universities, including some of the most selective in the US.\n\nI hold a B.S. in Communication from Cornell, an MBA from Northwestern's Kellogg School of Management, and a Certificate in College Counseling (with distinction) from UCLA. Before counseling, I worked in sales, marketing and recruiting, which is why persuasive, authentic writing is at the heart of how I work.\n\nThis agent helps you write (and design) your Letter of Continued Interest (LOCI) after an early-round deferral, the way I advise my own private clients. For schools that allow you to upload a letter, the designed LOCI will be set on one page in your school's colors. Also, if you want me to read your letter before it is fully finalized, I am one step away.\n\nFor complete college application support, from career exploration to building a college list to application essays, find me at Rose College Prep.",
+  "author": {
+    "name": "flair",
+    "url": "https://useflair.io"
+  },
+  "homepage": "https://marketplace.useflair.io/agents/sami-greenberg",
+  "repository": "https://github.com/useflair/flair-plugins",
+  "license": "MIT",
+  "keywords": [
+    "college-admissions",
+    "deferral",
+    "letter-of-continued-interest",
+    "early-decision",
+    "high-school-seniors"
+  ],
+  "icon": "https://agents.useflair.io/agents/sami-greenberg/logo.svg"
+}
