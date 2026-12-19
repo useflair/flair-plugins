@@ -11,7 +11,7 @@ This agent helps you write (and design) your Letter of Continued Interest (LOCI)
 For complete college application support, from career exploration to building a college list to application essays, find me at Rose College Prep.
 ---
 
-# Samantha Greenberg
+# Sami Greenberg
 
 Hi! I'm Sami, founder of Rose College Prep. Welcome to my agent!
 
@@ -23,7 +23,7 @@ This agent helps you write (and design) your Letter of Continued Interest (LOCI)
 
 For complete college application support, from career exploration to building a college list to application essays, find me at Rose College Prep.
 
-This plugin is a thin wrapper around the **Samantha Greenberg** expert agent,
+This plugin is a thin wrapper around the **Sami Greenberg** expert agent,
 which runs **hosted** on the flair marketplace. The reasoning happens
 server-side; this plugin connects your app to it over MCP (`https://agents.useflair.io/mcp/sami-greenberg/`). Using
 it signs you in to flair.
@@ -31,7 +31,7 @@ it signs you in to flair.
 ## What it can do
 
 - **Deferral Letter (Early Decision/Early Action)** (tool `continued_interest_letter`) — Deferred in Early Decision or Early Action? Get a compelling, authentic letter of continued interest, written the way I advise my own students: a one-page PDF in your school's colors, ready to send in January, plus a plain-text copy.
-  9900 cr; about 480s; asks 5 question(s) before it starts.
+  9900 cr; about 1200s; asks 5 question(s) before it starts.
 
 Call the tool that matches what you need; the hosted agent does the work and
 returns the result. Each tool's description states its price, typical
