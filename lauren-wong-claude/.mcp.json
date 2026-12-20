@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lauren-wong": {
+      "type": "http",
+      "url": "https://agents.useflair.io/mcp/lauren-wong/"
+    }
+  }
+}

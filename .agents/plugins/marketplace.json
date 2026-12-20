@@ -18,6 +18,19 @@
       "description": "Build and publish your own expert agent to the flair marketplace."
     },
     {
+      "name": "lauren-wong",
+      "source": {
+        "source": "local",
+        "path": "./lauren-wong-codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education",
+      "description": "Lauren Wong is a goals coach who specializes in MBA admissions: a UCLA Anderson MBA, a member of the Association of International Graduate Admissions Consultants (AIGAC), and a former strategy and media professional. Her clients, many of them unconventional or international applicants, have earned admits and scholarships at top global MBA programs. She works with clarity, structure and honest guidance, never templates.\n\nHer agent gives the first consultation on your profile the way she does it: it reads your record, your test, your experience, your goals and your school list, tells you which schools are a reach, a target or a safety, and what to do about it. Lauren is one step away when you want her own read."
+    },
+    {
       "name": "sami-greenberg",
       "source": {
         "source": "local",

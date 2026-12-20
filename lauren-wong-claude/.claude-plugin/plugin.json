@@ -1,0 +1,21 @@
+{
+  "name": "lauren-wong",
+  "displayName": "Lauren Wong",
+  "version": "0.2.21",
+  "description": "Lauren Wong is a goals coach who specializes in MBA admissions: a UCLA Anderson MBA, a member of the Association of International Graduate Admissions Consultants (AIGAC), and a former strategy and media professional. Her clients, many of them unconventional or international applicants, have earned admits and scholarships at top global MBA programs. She works with clarity, structure and honest guidance, never templates.\n\nHer agent gives the first consultation on your profile the way she does it: it reads your record, your test, your experience, your goals and your school list, tells you which schools are a reach, a target or a safety, and what to do about it. Lauren is one step away when you want her own read.",
+  "author": {
+    "name": "flair",
+    "url": "https://useflair.io"
+  },
+  "homepage": "https://marketplace.useflair.io/agents/lauren-wong",
+  "repository": "https://github.com/useflair/flair-plugins",
+  "license": "MIT",
+  "keywords": [
+    "mba-admissions",
+    "mba-essays",
+    "narrative",
+    "profile-evaluation",
+    "applications"
+  ],
+  "icon": "https://agents.useflair.io/agents/lauren-wong/logo.svg"
+}
